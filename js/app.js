@@ -29,8 +29,8 @@
     const desc = d.desc ? '<p class="dish-desc">' + esc(d.desc) + "</p>" : "";
     const ar = d.model
       ? '<div class="ar-row">' +
-        (AR.ready || !d.page ? '<button class="ar-btn" data-model="' + esc(d.model) + '" data-name="' + esc(d.name) + '">' + arIcon + "Voir sur ma table</button>" : "") +
-        (d.page ? '<a class="ar-btn' + (AR.ready ? " ghost" : "") + '" href="' + esc(d.page) + '">' + (AR.ready ? "" : arIcon) + "Voir en 3D</a>" : "") +
+        '<button class="ar-btn' + (d.page ? " only-ar" : "") + '" data-model="' + esc(d.model) + '" data-name="' + esc(d.name) + '">' + arIcon + "Voir sur ma table</button>" +
+        (d.page ? '<a class="ar-btn see-3d" href="' + esc(d.page) + '">' + arIcon + "Voir en 3D</a>" : "") +
         "</div>"
       : "";
     const searchText = (d.name + " " + (d.desc || "")).toLowerCase();

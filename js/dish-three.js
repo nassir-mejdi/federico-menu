@@ -18,10 +18,7 @@ document.querySelector(".dish-title").textContent = dishInfo.title;
 document.querySelector(".back").href = "index.html#" + dishInfo.back;
 const cta = document.querySelector(".ar-cta");
 cta.href = "dish.html?model=" + slug; // used when this device has no AR camera
-if (AR.ready) {
-  cta.addEventListener("click", (e) => { e.preventDefault(); AR.open(slug, dishInfo.title); });
-  document.getElementById("ar-hint").hidden = false;
-}
+cta.addEventListener("click", (e) => { if (AR.mode !== "none") { e.preventDefault(); AR.open(slug, dishInfo.title); } });
 
 const stage = document.getElementById("stage"), status = document.getElementById("status");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;

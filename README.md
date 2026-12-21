@@ -10,14 +10,16 @@ A restaurant menu where customers can see a dish in 3D, at life size, on their o
 
 1. Open the menu on a phone.
 2. Tap **Voir sur ma table** under a dish.
-3. Allow the camera, point it at the table and move the phone slowly. The dish appears on the table.
+3. Allow the camera, point it at the table and move the phone slowly.
+4. Hold the phone still for a moment. The dish appears and stays in place; **Déplacer le plat** (Android) moves it.
 
 **Voir en 3D** shows the same dish without the camera.
 
 | Device | What opens |
 |---|---|
 | iPhone / iPad (Safari, Chrome) | Apple AR Quick Look (`.usdz`) |
-| Android (Chrome) | Google Scene Viewer (`-ar.glb`) |
+| Android with WebXR (Chrome) | Our own AR viewer: the dish is placed once, then locked (`-ar.glb`) |
+| Other Android phones | Google Scene Viewer (`-ar.glb`) |
 | Other phones and browsers, computers | 3D viewer in the page |
 
 The browser needs one tap before it can open the camera; a website cannot do it by itself. AR also needs HTTPS, which GitHub Pages provides.
@@ -43,6 +45,9 @@ The models are sculpted with code from reference photos (three.js and Blender). 
 | `js/menu.js` | **All dishes, descriptions and prices** |
 | `js/app.js` | Draws the menu, search and buttons |
 | `js/ar.js` | Opens the phone's AR camera |
+| `js/ar-table.js` | Android AR viewer (WebXR) |
+| `js/place.js` | Finds a steady spot and keeps the dish there |
+| `js/fit.js` | Readable size when the phone is in "Desktop site" mode |
 | `js/dish-three.js` | The 3D viewer |
 | `css/style.css` | Design |
 | `models/` | 3D dishes, three files each |
@@ -82,6 +87,7 @@ Then open http://localhost:5500. AR itself can only be tested on a phone, on the
 ## If the dish does not appear
 
 - Open the page in Safari or Chrome, not inside Instagram or Facebook.
+- If the dish drifts, the phone is losing track of the table: add light and avoid covering the camera.
 - Use a well-lit table with some texture; shiny or plain white surfaces are hard to detect.
 - On Android, the phone must support [Google Play Services for AR](https://developers.google.com/ar/devices).
 
