@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Federico — Voir le plat en 3D</title>
+  <meta name="theme-color" content="#5a1a24">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <style>
+    .viewer-wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) 32px; }
+    .back { display: inline-block; margin: 16px 0 0; font-family: var(--caps); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); text-decoration: none; }
+    model-viewer {
+      width: 100%; height: min(70vh, 560px); margin-top: 12px;
+      background: radial-gradient(ellipse at 50% 40%, #fffaf2, var(--paper-2));
+      border: 1px solid var(--line); border-radius: 6px;
+      --poster-color: transparent;
+    }
+    .dish-title { font-family: var(--script); font-weight: 400; font-size: clamp(40px, 11vw, 56px); color: var(--wine); text-align: center; margin: 18px 0 0; line-height: 1.05; }
+    .dish-meta { text-align: center; font-family: var(--caps); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-soft); margin: 6px 0 0; }
+    .dish-text { text-align: center; font-style: italic; color: var(--ink-soft); margin: 10px auto 0; max-width: 520px; }
+    .ar-cta {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--caps); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+      background: var(--wine); color: var(--cream-on-wine); border: 0; border-radius: 999px; padding: 12px 20px;
+      box-shadow: 0 10px 24px -10px rgba(60,15,22,.6); cursor: pointer;
+    }
+    .ar-cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .hint { text-align: center; font-size: 15px; color: var(--ink-soft); margin: 10px 0 0; }
+    .missing { text-align: center; padding: 60px 16px; font-style: italic; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <div class="viewer-wrap">
+    <a class="back" href="index.html#dolci">← Retour au menu</a>
+    <h1 class="dish-title" id="title">Federico</h1>
+    <p class="dish-meta" id="meta"></p>
+
+    <model-viewer id="mv"
+      camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500"
+      shadow-intensity="1" shadow-softness="0.8" exposure="1" environment-image="neutral"
+      camera-orbit="0deg 55deg auto"
+      min-camera-orbit="auto 25deg auto" max-camera-orbit="auto 72deg auto"
+      min-field-of-view="18deg" interpolation-decay="120"
+      ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor">
+      <button slot="ar-button" class="ar-cta">
+        <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+        Voir sur ma table
+      </button>
+    </model-viewer>
+    <p class="hint">Faites glisser pour tourner · Taille réelle en réalité augmentée</p>
+    <p class="hint" id="no-ar" hidden></p>
+    <p class="dish-text" id="desc"></p>
+  </div>
+
+  <script src="js/ar.js"></script>
+  <script src="js/menu.js"></script>
+  <script>
+    (function () {
+      const slug = new URLSearchParams(location.search).get("model") || "";
+      const safe = /^[a-z0-9-]+$/.test(slug) ? slug : "";
+      const mv = document.getElementById("mv");
+      // find the dish in the menu data (if listed) for its name, price, description
+      let dish = null;
+      (window.MENU ? window.MENU.sections : []).forEach((s) =>
+        (s.items || []).concat(...(s.groups || []).map((g) => g.items)).forEach((d) => { if (d.model === safe) { dish = d; document.querySelector(".back").href = "index.html#" + s.id; } })
+      );
+      if (!safe) {
+        mv.outerHTML = '<p class="missing">Aucun plat sélectionné.</p>';
+        return;
+      }
+      mv.src = "models/" + safe + "-ar.glb";
+      mv.setAttribute("ios-src", "models/" + safe + ".usdz");
+      const name = dish ? dish.name : safe.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+      document.title = "Federico — " + name;
+      document.getElementById("title").textContent = name;
+      if (dish) {
+        document.getElementById("meta").textContent = dish.price == null ? "Prix sur demande" : dish.price + " " + window.MENU.restaurant.currency;
+        document.getElementById("desc").textContent = dish.desc || "";
+      }
+      mv.alt = "Modèle 3D : " + name;
+      mv.addEventListener("load", () => {
+        if (mv.canActivateAR) return;
+        const tip = document.getElementById("no-ar");
+        tip.textContent = AR.phone
+          ? "Pour voir le plat sur votre table, ouvrez cette page dans Safari (iPhone) ou Chrome (Android)."
+          : "Pour voir le plat sur votre table, ouvrez cette page sur votre téléphone.";
+        tip.hidden = false;
+      });
+      mv.addEventListener("error", () => {
+        mv.outerHTML = '<p class="missing">Le modèle 3D de ce plat arrive bientôt.</p>';
+      });
+    })();
+  </script>
+</body>
+</html>
