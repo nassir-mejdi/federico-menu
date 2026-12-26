@@ -23,7 +23,7 @@ export async function start(session, modelUrl, ui) {
 
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.128, 0.14, 64).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.85 }));
   ring.visible = false; scene.add(ring);
-  const plate = new THREE.Group(); plate.visible = false; plate.add(shadow()); scene.add(plate);
+  const plate = new THREE.Group(); plate.visible = false; const dark = shadow(); plate.add(dark); scene.add(plate);
 
   let loaded = false, lock = null, anchor = null, asked = 0, tapped = false, last = 0, began = 0;
   const finder = new SpotFinder();
@@ -40,7 +40,7 @@ export async function start(session, modelUrl, ui) {
   const hits = await session.requestHitTestSource({ space: view, offsetRay: ray, entityTypes: ["plane"] })
     .catch(() => session.requestHitTestSource({ space: view, offsetRay: ray }));
 
-  loader.loadAsync(modelUrl).then(({ scene: dish }) => { plate.add(dish); loaded = true; })
+  loader.loadAsync(modelUrl).then(({ scene: dish }) => { const b = new THREE.Box3().setFromObject(dish); dark.scale.set((b.max.x - b.min.x) / 0.28, 1, (b.max.z - b.min.z) / 0.28); plate.add(dish); loaded = true; })
     .catch((e) => { console.error(e); say("Le plat n'a pas pu être chargé. Vérifiez la connexion."); });
 
   const m = new THREE.Matrix4(), up = new THREE.Vector3(), at = new THREE.Vector3();

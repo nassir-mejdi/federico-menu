@@ -5,14 +5,18 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-// one entry per dish that has a sculpted model
-const DISHES = {
-  "pavlova-three": { title: "Pavlova aux fruits rouges", back: "dolci", cloth: [26, 52, 92], pol: 0.88 },
-  "penne-burrata": { title: "Burrata Pomodoro", back: "pasta", cloth: [58, 57, 58], pol: 0.62, baked: true },
-  "penne-pomodoro-burrata": { title: "Penne pomodoro & burrata", back: "pasta", cloth: [186, 170, 146], pol: 0.88, baked: true },
+// title and section come from the menu (js/menu.js); here only the dishes that need their own tablecloth or camera angle
+const LOOK = {
+  "pavlova-three": { cloth: [26, 52, 92], pol: 0.88, baked: false },
+  "penne-burrata": { cloth: [58, 57, 58], pol: 0.62 },
+  "penne-pomodoro-burrata": { pol: 0.88 },
+  "tiramisu": { pol: 0.95 }, "tiramisu-speculoos": { pol: 0.95 }, "creme-brulee": { pol: 0.8 },
 };
+const found = {};
+for (const s of window.MENU.sections) for (const d of [...(s.items || []), ...(s.groups || []).flatMap((g) => g.items)]) if (d.model) found[d.model] = { title: (s.id === "pizze" ? "Pizza " : "") + d.name, back: s.id };
 const asked = new URLSearchParams(location.search).get("model");
-const slug = Object.hasOwn(DISHES, asked) ? asked : "pavlova-three", dishInfo = DISHES[slug];
+const slug = Object.hasOwn(found, asked) ? asked : "pavlova-three";
+const dishInfo = { cloth: [186, 170, 146], pol: 0.72, baked: true, ...found[slug], ...LOOK[slug] };
 document.title = "Federico — " + dishInfo.title + " en 3D";
 document.querySelector(".dish-title").textContent = dishInfo.title;
 document.querySelector(".back").href = "index.html#" + dishInfo.back;
@@ -60,7 +64,7 @@ function start() {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 0.02, 0);
   controls.enableDamping = true; controls.enablePan = false;
-  controls.minDistance = 0.22; controls.maxDistance = 0.9;
+  controls.minDistance = 0.22; controls.maxDistance = 1.05;
   controls.minPolarAngle = 0.05; controls.maxPolarAngle = 1.42;
   controls.autoRotate = !calm; controls.autoRotateSpeed = 0.7;
   controls.addEventListener("start", () => { controls.autoRotate = false; });
@@ -70,7 +74,8 @@ function start() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
-  const place = () => { const d = 0.60 * Math.max(1, 1.25 / camera.aspect); camera.position.setFromSphericalCoords(Math.min(d, 0.9), dishInfo.pol, 0).add(controls.target); };
+  let size = 1; // big plates: step back a little
+  const place = () => { const d = 0.60 * size * Math.max(1, 1.25 / camera.aspect); camera.position.setFromSphericalCoords(Math.min(d, 1.05), dishInfo.pol, 0).add(controls.target); };
   resize(); place();
   new ResizeObserver(resize).observe(stage);
 
@@ -78,6 +83,9 @@ function start() {
   loader.load("models/" + slug + ".glb", ({ scene: dish }) => {
     dish.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; if (o.material.emissiveMap) o.material.emissiveMap.anisotropy = 8; } });
     scene.add(dish);
+    const box = new THREE.Box3().setFromObject(dish), wide = Math.max(box.max.x - box.min.x, box.max.z - box.min.z) / 0.28;
+    if (controls.autoRotate || calm) { size = Math.max(1, wide); place(); } // not if the customer is already turning the dish
+    cloth.scale.setScalar(Math.max(1, wide)); Object.assign(key.shadow.camera, { left: -0.18 * wide, right: 0.18 * wide, top: 0.18 * wide, bottom: -0.18 * wide }); key.shadow.camera.updateProjectionMatrix();
     status.hidden = true;
   }, undefined, () => { status.textContent = "Le modèle n'a pas pu être chargé. Rechargez la page."; });
 

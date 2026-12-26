@@ -136,7 +136,7 @@ window.MENU = {
       it: "Pizze",
       fr: "Nos pizzas",
       items: [
-        { name: "Margherita", price: 20, desc: "Sauce tomate, mozzarella, basilic, huile d'olive, origan, parmesan." },
+        { name: "Margherita", price: 20, desc: "Sauce tomate, mozzarella, basilic, huile d'olive, origan, parmesan.", model: "pizza-margherita", page: "dish-three.html?model=pizza-margherita" },
         { name: "Tonno", price: 24, desc: "Sauce tomate, mozzarella, thon, basilic, olives." },
         { name: "Siciliana", price: 23, desc: "Sauce tomate, mozzarella, anchois, basilic, olives, câpres." },
         { name: "Vegetariana", price: 23, desc: "Sauce tomate, mozzarella, champignons, roquette, légumes sautés, tomates cerises." },

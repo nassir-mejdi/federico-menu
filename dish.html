@@ -81,7 +81,7 @@
       mv.querySelector(".ar-cta").addEventListener("click", (e) => { if (AR.mode === "webxr") { e.stopImmediatePropagation(); AR.open(safe, document.getElementById("title").textContent); } });
       mv.src = "models/" + safe + "-ar.glb";
       mv.setAttribute("ios-src", "models/" + safe + ".usdz");
-      const name = dish ? dish.name : safe.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+      const name = dish ? (/^pizza-/.test(safe) ? "Pizza " : "") + dish.name : safe.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
       document.title = "Federico — " + name;
       document.getElementById("title").textContent = name;
       if (dish) {
