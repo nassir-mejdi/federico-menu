@@ -41,7 +41,7 @@ window.MENU = {
           title: "Nos salades",
           items: [
             { name: "Salade César", price: 26, desc: "Mélange de salades, roquette, tomates cerises, poulet grillé, croûtons, copeaux de parmesan, sauce César et crème de balsamique." },
-            { name: "Salade Exotique", price: 35, desc: "Salades, roquette, tomates cerises, ananas, maïs, concombre, oignons en carpaccio, crevettes sautées à l'ail, saumon fumé, fromage blanc, graines de chia, vinaigrette à la passion." },
+            { name: "Salade Exotique", price: 35, desc: "Salades, roquette, tomates cerises, ananas, maïs, concombre, oignons en carpaccio, crevettes sautées à l'ail, saumon fumé, fromage blanc, graines de chia, vinaigrette à la passion.", model: "salade-exotique", page: "dish-three.html?model=salade-exotique" },
             { name: "Salade Marina", price: 35, desc: "Salades, roquette, tomates cerises, concombre, poivrons sautés, oignons en carpaccio, basilic, amandes effilées, calamars tendres et vinaigrette au citron." },
             { name: "Salade Rustica", price: 28, desc: "Salades, roquette, tomates cerises, blanc de poulet fumé, noix croquantes, figues séchées et sauce aux noix." },
             { name: "Burrata Federico", price: 30, desc: "Burrata, roquette, miel, noisettes concassées, figues séchées, pommes caramélisées et crème de balsamique.", tag: "Maison" },
@@ -51,8 +51,8 @@ window.MENU = {
         {
           title: "Nos carpaccios",
           items: [
-            { name: "Carpaccio de bœuf", price: 30 },
-            { name: "Carpaccio de poulpe", price: 32 },
+            { name: "Carpaccio de bœuf", price: 30, model: "carpaccio-boeuf", page: "dish-three.html?model=carpaccio-boeuf" },
+            { name: "Carpaccio de poulpe", price: 32, model: "carpaccio-poulpe", page: "dish-three.html?model=carpaccio-poulpe" },
             { name: "Carpaccio de saumon", price: 32 }
           ]
         },
@@ -62,7 +62,7 @@ window.MENU = {
             { name: "Camembert rôti au four", price: 32, desc: "Miel, romarin et ail confit.", model: "camembert", page: "dish-three.html?model=camembert" },
             { name: "Moules et frites", price: 28 },
             { name: "Seiche et œufs de seiche", price: 44 },
-            { name: "Fritto misto", price: 38, desc: "Calamars, seiches, crevettes." },
+            { name: "Fritto misto", price: 38, desc: "Calamars, seiches, crevettes.", model: "fritto-misto", page: "dish-three.html?model=fritto-misto" },
             { name: "Calamars croustillants ou grillés", price: 33 }
           ]
         }
@@ -77,16 +77,16 @@ window.MENU = {
       items: [
         { name: "Pollo Marinato", price: 28, desc: "Poulet mariné, champignons, parmesan." },
         { name: "Tartufo Pollo", price: 32, desc: "Poulet, champignons, crème de truffe, parmesan." },
-        { name: "Pesto Croccante", price: 29, desc: "Poulet pané, pesto maison, parmesan." },
-        { name: "Festino", price: 32, desc: "Viande hachée, chorizo, tomates fraîches, parmesan." },
+        { name: "Pesto Croccante", price: 29, desc: "Poulet pané, pesto maison, parmesan.", model: "pesto-croccante", page: "dish-three.html?model=pesto-croccante" },
+        { name: "Festino", price: 32, desc: "Viande hachée, chorizo, tomates fraîches, parmesan.", model: "festino", page: "dish-three.html?model=festino" },
         { name: "Gorgomanzo", price: 36, desc: "Émincé de bœuf, champignons, gorgonzola, parmesan." },
         { name: "Lasagne all'Italiana", price: 29, model: "lasagne", page: "dish-three.html?model=lasagne" },
-        { name: "Tartufo Manzo", price: 37, desc: "Émincé de bœuf, champignons, crème de truffe, parmesan." },
+        { name: "Tartufo Manzo", price: 37, desc: "Émincé de bœuf, champignons, crème de truffe, parmesan.", model: "tartufo-manzo", page: "dish-three.html?model=tartufo-manzo" },
         { name: "Brasato", price: 35, desc: "Viande effilochée cuite à basse température, jus de bœuf, parmesan." },
-        { name: "Frutti di Mare", price: 39, desc: "Fruits de mer, tomates fraîches, basilic." },
+        { name: "Frutti di Mare", price: 39, desc: "Fruits de mer, tomates fraîches, basilic.", model: "frutti-di-mare", page: "dish-three.html?model=frutti-di-mare" },
         { name: "Scampi Verde", price: 35, desc: "Chevrettes poêlées et chevrettes panées, pesto maison, amandes effilées, parmesan." },
         { name: "Crema del Mare", price: 35, desc: "Chevrettes, sauce crème trois poivrons." },
-        { name: "Rosso", price: 43, desc: "Crevettes, chevrettes, tomates fraîches, tomates cerises, basilic." },
+        { name: "Rosso", price: 43, desc: "Crevettes, chevrettes, tomates fraîches, tomates cerises, basilic.", model: "rosso", page: "dish-three.html?model=rosso" },
         { name: "Salmone Fresco", price: 38, desc: "Saumon frais, saumon fumé, aneth, sauce blanche, parmesan." },
         { name: "Mare e Monti", price: 37, desc: "Chevrettes, saumon fumé, champignons, épinards, sauce rosée, parmesan." },
         { name: "Puttanesca di Mare", price: 35, desc: "Calamars, moules, tomates cerises, olives, câpres, piment de Cayenne, persil, aglio olio." },
@@ -166,7 +166,7 @@ window.MENU = {
           title: "Nos saveurs de mer",
           items: [
             { name: "Symphonie de fruits de mer", price: 60 },
-            { name: "Pavé de saumon grillé", price: 48 },
+            { name: "Pavé de saumon grillé", price: 48, model: "saumon-grille", page: "dish-three.html?model=saumon-grille" },
             { name: "Pêche du jour", price: 17, unit: "/ 100 g" }
           ]
         },
@@ -181,7 +181,7 @@ window.MENU = {
         {
           title: "Nos viandes",
           items: [
-            { name: "Filet de bœuf", price: 50, desc: "Sauce au choix : poivre, champignons, roquefort ou truffe." },
+            { name: "Filet de bœuf", price: 50, desc: "Sauce au choix : poivre, champignons, roquefort ou truffe.", model: "filet-boeuf", page: "dish-three.html?model=filet-boeuf" },
             { name: "Piccata", price: 44, desc: "Tranches de veau, sauce citron et câpres." },
             { name: "Veau à la milanaise gratiné aux fromages", price: 48, desc: "Escalope de veau panée, sauce tomate, mozzarella et parmesan." }
           ]
