@@ -26,13 +26,40 @@ The browser needs one tap before it can open the camera; a website cannot do it 
 
 ## Dishes in 3D
 
+28 dishes have a 3D model:
+
 | Dish | Model name |
 |---|---|
-| Pavlova aux fruits rouges | `pavlova-three` |
+| Salade Exotique | `salade-exotique` |
+| Carpaccio de bœuf | `carpaccio-boeuf` |
+| Carpaccio de poulpe | `carpaccio-poulpe` |
+| Camembert rôti au four | `camembert` |
+| Moules et frites | `moules-frites` |
+| Fritto misto | `fritto-misto` |
+| Pesto Croccante | `pesto-croccante` |
+| Festino | `festino` |
+| Lasagne all'Italiana | `lasagne` |
+| Tartufo Manzo | `tartufo-manzo` |
+| Frutti di Mare | `frutti-di-mare` |
+| Rosso | `rosso` |
 | Burrata Pomodoro | `penne-burrata` |
 | Penne pomodoro & burrata | `penne-pomodoro-burrata` |
+| Pizza Margherita | `pizza-margherita` |
+| Pizza Tonno | `pizza-tonno` |
+| Pizza Mexicana | `pizza-mexicana` |
+| Pizza Diavola | `pizza-diavola` |
+| Pizza Tartufo | `pizza-tartufo` |
+| Pizza Burrata | `pizza-burrata` |
+| Pizza Capra | `pizza-capra` |
+| Pizza Federico | `pizza-federico` |
+| Pavé de saumon grillé | `saumon-grille` |
+| Filet de bœuf | `filet-boeuf` |
+| Crème brûlée | `creme-brulee` |
+| Tiramisu classique | `tiramisu` |
+| Tiramisu Nutella & spéculoos | `tiramisu-speculoos` |
+| Pavlova aux fruits rouges | `pavlova-three` |
 
-The models are sculpted with code from reference photos (three.js and Blender). They are not scans of the real plates.
+The models are sculpted with code from reference photos (three.js and Blender). They are not scans of the real plates, and some dishes still need confirmation by the restaurant.
 
 ## Files
 

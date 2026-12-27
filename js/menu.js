@@ -60,7 +60,7 @@ window.MENU = {
           title: "Antipasti caldi",
           items: [
             { name: "Camembert rôti au four", price: 32, desc: "Miel, romarin et ail confit.", model: "camembert", page: "dish-three.html?model=camembert" },
-            { name: "Moules et frites", price: 28 },
+            { name: "Moules et frites", price: 28, model: "moules-frites", page: "dish-three.html?model=moules-frites" },
             { name: "Seiche et œufs de seiche", price: 44 },
             { name: "Fritto misto", price: 38, desc: "Calamars, seiches, crevettes.", model: "fritto-misto", page: "dish-three.html?model=fritto-misto" },
             { name: "Calamars croustillants ou grillés", price: 33 }
@@ -199,8 +199,8 @@ window.MENU = {
         { name: "Panna cotta", price: 12, desc: "Coulis de fraise ou caramel." },
         { name: "Panna cotta spéculoos & Nutella", price: 16 },
         { name: "Crème brûlée", price: 14, model: "creme-brulee", page: "dish-three.html?model=creme-brulee" },
-        { name: "Tiramisu classique", price: 15 },
-        { name: "Tiramisu Nutella & spéculoos", price: 16 },
+        { name: "Tiramisu classique", price: 15, model: "tiramisu", page: "dish-three.html?model=tiramisu" },
+        { name: "Tiramisu Nutella & spéculoos", price: 16, model: "tiramisu-speculoos", page: "dish-three.html?model=tiramisu-speculoos" },
         { name: "Pavlova aux fruits rouges", price: null, desc: "Meringue, crème onctueuse, fruits rouges, éclats de fruits secs grillés et crème anglaise.", model: "pavlova-three", page: "dish-three.html" }
       ]
     },
